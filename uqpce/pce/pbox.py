@@ -267,29 +267,43 @@ class ProbabilityBoxes:
 
         qs = [sig/2, 1-sig/2]
 
-        for i in range(self.epist_samps):
+        if self.aleat_samps > 1:  # Pure aleatory and mixed uncertainty
 
-            try:
-                eval_part = (
-                    eval_resps[i * self.aleat_samps:(i + 1) * self.aleat_samps]
-                )
+            for i in range(self.epist_samps):
+                try:
+                    eval_part = (
+                        eval_resps[i * self.aleat_samps:(i + 1) * self.aleat_samps]
+                    )
 
-                # Only keep finite part; unevaluated part is left as infinite
-                data = eval_part[(eval_part[:,0] != np.inf)]
+                    # Only keep finite part; unevaluated part is left as infinite
+                    data = eval_part[(eval_part[:,0] != np.inf)]
 
-                if self.plot:
-                    ys = np.linspace(0,1,len(data))
-                    for p in range(model_cnt):
-                        plt.figure(p)
-                        plt.plot(np.sort(data[:,p]), ys, '-')
+                    if self.plot:
+                        ys = np.linspace(0,1,len(data))
+                        for p in range(model_cnt):
+                            plt.figure(p)
+                            plt.plot(np.sort(data[:,p]), ys, '-')
 
-                conf_int_low[i,:], conf_int_high[i,:] = np.quantile(data, qs, axis=0)
+                    conf_int_low[i,:], conf_int_high[i,:] = np.quantile(data, qs, axis=0)
 
-            except:
-                pass
+                except:
+                    pass
 
-        conf_int_low = np.min(conf_int_low, axis=0)
-        conf_int_high = np.max(conf_int_high, axis=0)
+            conf_int_low = np.min(conf_int_low, axis=0)
+            conf_int_high = np.max(conf_int_high, axis=0)
+
+        else:
+            conf_int_low = np.array(eval_resps.min(axis=0))
+            conf_int_high = np.array(eval_resps.max(axis=0))
+
+            x = np.linspace(0.0, 1.0, self.epist_samps)
+            cycle_colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+            colors = [cycle_colors[i % len(cycle_colors)] for i in range(len(x))]
+
+            if self.plot:
+                for p in range(model_cnt):
+                    plt.figure(p)
+                    plt.vlines(eval_resps, 0, 1, colors)
 
         if self.verbose and self.plot:
             print('Generating p-box plot\n')
