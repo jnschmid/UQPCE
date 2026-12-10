@@ -293,7 +293,10 @@ def solve_coeffs(var_basis, responses):
         )
 
     if (responses == 0).all():
-        return np.zeros([var_basis.shape[1], responses.shape[1]])
+        if responses.ndim == 1:
+            return np.zeros(var_basis.shape[1])
+        else:  # 2D case
+            return np.zeros([var_basis.shape[1], responses.shape[1]])
 
     matrix_coeffs = solve(basis_transform, np.dot(var_basis_T, responses))
 
