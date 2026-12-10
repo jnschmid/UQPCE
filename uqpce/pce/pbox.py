@@ -202,8 +202,10 @@ class ProbabilityBoxes:
         )
 
         full_samps = np.empty([self.total_samps, self.var_count])
-        full_samps[:, aleat_cols] = np.repeat(self.aleat_resample, self.epist_samps)
-        full_samps[:, epist_cols] = np.tile(self.epist_resample, self.aleat_samps)
+        if self.aleat_var_count > 0:
+            full_samps[:, aleat_cols] = np.concatenate([self.aleat_resample] * self.epist_samps, axis=0)
+        if self.epist_var_count > 0:
+            full_samps[:, epist_cols] = np.repeat(self.epist_resample, self.aleat_samps, axis=0)
 
         #----------------------   create pbox curve(s)    ----------------------
         self.var_basis_resamp = evaluate_points(var_basis_vect_func, full_samps)
