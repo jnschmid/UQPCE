@@ -14,7 +14,7 @@ class CDFGroup(om.Group):
             desc='Single-sided upper confidence interval of (1-alpha)'
         )
         self.options.declare(
-            'tanh_omega', types=(float, int), default=1e-6,
+            'tanh_omega', types=float, default=1e-6,
             desc='The parameter defining transition steepness for the '
             'tanh-based confidence interval calculation.'
         )
