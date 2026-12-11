@@ -8,7 +8,7 @@ The following section will discuss what is required for each variable when using
 | Continuous Class | Distribution | Required Parameters | Optional Parameters |
 | --- | --- | --- | --- |
 | **ContinuousVariable** | ``continuous`` | pdf, interval_low, interval_high |  |
-| **EpistemicVariable** | ``uniform`` | interval_low, interval_high, type: epistemic |  |
+| **EpistemicVariable** | ``uniform`` | interval_low, interval_high, type: `epistemic` |  |
 | **NormalVariable** | ``normal`` | mean, stdev |  |
 | **UniformVariable** | ``uniform`` | interval_low, interval_high |  |
 | **BetaVariable** | ``beta`` | alpha, beta | interval_low *(default = 0)*, <br /> interval_high *(default = 1)* |
@@ -20,7 +20,7 @@ The following section will discuss what is required for each variable when using
 | Discrete Class | Distribution | Required Parameters | Optional Parameters |
 | --- | --- | --- | --- |
 | **DiscreteVariable** | ``discrete`` | pdf, interval_low, interval_high |  |
-| **EpistemicVariable** | ``discrete_uniform`` | interval_low, interval_high, type: epistemic |  |
+| **EpistemicVariable** | ``discrete_uniform`` | interval_low, interval_high, type: `epistemic` |  |
 | **NegativeBinomialVariable** | ``negative_binomial`` | r, p | interval_low *(default = 0)* |
 | **UniformVariable** | ``discrete_uniform`` | interval_low, interval_high |  |
 | **PoissonVariable** | ``poisson`` | lambda | interval_low *(default = 0)* |
@@ -33,7 +33,7 @@ The following section will discuss what is required for each variable when using
 | --- | --- | --- |
 |**name** | ``str`` | The name for the physical meaning of the variable *(default = x{number})*|
 |**distribution** | ``str`` | a string value for the chosen distribution; can be any of the types in the above ``Distribution`` column|
-| **type** | ``str`` | This option is for the uncertainty type; the supported options are ``aleatory`` or ``epistemic`` *(default = aleatory)*|
+| **type** | ``str`` | This option is for the uncertainty type; the supported options are ``aleatory`` or ``epistemic`` *(default = `aleatory`)*|
 |**pdf** | ``str`` | The [PDF](../theory/symbols-and-defs) for a user-input variable; must follow [SymPy notation](https://docs.sympy.org/latest/tutorials/intro-tutorial/simplification.html)|
 |**mean** | ``float`` | This option is the mean of a NormalVariable and the mean of the natural logarithm for the LognormalVariable|
 |**stdev** | ``float`` | This option is the standard deviation of a NormalVariable and the standard deviation of the natural logarithm for the LognormalVariable|

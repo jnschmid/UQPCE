@@ -3,9 +3,9 @@ import openmdao.api as om
 
 from uqpce.mdao.cdf.cdfcomp import CDFComp
 from uqpce.mdao.cdf.cdfgroup import CDFGroup
+from uqpce.mdao.coeffcomp import CoefficientsComp
 from uqpce.mdao.cvar.cvarcomp import CVaRComp
 from uqpce.mdao.cvar.cvargroup import CVaRGroup
-from uqpce.mdao.coeffcomp import CoefficientsComp
 from uqpce.mdao.meanplusvarcomp import MeanPlusVarComp
 from uqpce.mdao.resamplecomp import ResampleComp
 from uqpce.mdao.sobolcomp import SobolComp
@@ -72,14 +72,21 @@ class UQPCEGroup(om.Group):
             desc='A flag for if the former complex-safe tanh method for '
             'calculating the confidence interval should be used.'
         )
-        self.options.declare('tanh_omega', types=(float, int), default=1e-6)
+        self.options.declare(
+            'tanh_omega', types=(float, int), default=1e-6,
+            desc='Required when `use_tanh_ci=True`. The parameter defining '
+            'transition steepness for the tanh-based confidence interval '
+            'calculation.'
+        )
         self.options.declare(
             'sample_ref0', types=(int, float), default=0,
-            desc='Reference scale for 0 of the sample data'
+            desc='Used when `use_tanh_ci=True`. Reference scale for 0 of the '
+            'sample data.'
         )
         self.options.declare(
             'sample_ref', types=(int, float), default=1,
-            desc='Reference scale for 1 of the sample data'
+            desc='Used when `use_tanh_ci=True`. Reference scale for 1 of the '
+            'sample data.'
         )
         self.options.declare(
             'compute_cvar', types=bool, default=False,
@@ -272,7 +279,12 @@ class MultiUQPCEGroup(UQPCEGroup):
             'uncert_list', allow_none=False,
             desc='The string names of the uncertain outputs for the user\'s problem.'
         )
-        self.options.declare('tanh_omega', types=(list, float, int), default=1e-6)
+        self.options.declare(
+            'tanh_omega', types=(list, float, int), default=1e-6,
+            desc='Required when `use_tanh_ci=True`. The parameter defining '
+            'transition steepness for the tanh-based confidence interval '
+            'calculation.'
+        )
         self.options.declare(
             'sample_ref0', types=(list, int, float), default=0,
             desc='Reference scale for 0 of the sample data'
