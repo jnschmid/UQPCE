@@ -66,7 +66,7 @@
 - errors raised when users input parameters that are not in the correct ranges for the variable type
 
 ## Version 1.0.0
-- OpenMDAO compatability
+- OpenMDAO compatibility
 - analytical derivatives
 - stepwise regression
 - backward elimination
