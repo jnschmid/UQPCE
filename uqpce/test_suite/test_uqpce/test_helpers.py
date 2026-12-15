@@ -39,12 +39,12 @@ from uqpce.pce.variables.variable import Variable
 
 class TestHelpers(unittest.TestCase):
 
+    @unittest.skip('Switching the backend wraps the MatPlotLib option and does not need testing')
     def test_switch_backend(self):
         """
         Test that the backend is set to the new backend. This is a wrapper for
         the MatPlotLib option and does not need testing.
         """
-        pass
 
     def test_user_function(self):
         """
@@ -145,6 +145,7 @@ class TestHelpers(unittest.TestCase):
             msg='statistics function create_total_sobols is not correct'
         )
 
+    @unittest.skip('Skipping to not create and remove directories.')
     def test_check_directory(self):
         """
         Skipping this test for now as to not create and remove directories in
@@ -569,6 +570,7 @@ class TestHelpers(unittest.TestCase):
             msg='statistics function check_error_magnitude is not correct'
         )
 
+    @unittest.skip('Skipping to not raise a false warning.')
     def test__warn(self):
         """
         Skipping this test for now as to not raise false warnings in unittest.
