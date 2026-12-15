@@ -1,16 +1,19 @@
 import unittest
 
-from scipy.special import factorial
-from scipy.stats import chisquare, boltzmann
 import numpy as np
+from scipy.special import factorial
+from scipy.stats import boltzmann, chisquare
 from sympy import Matrix
 
-from uqpce.pce.variables.discrete import (
-    DiscreteVariable, PoissonVariable, NegativeBinomialVariable,
-    HypergeometricVariable, UniformVariable as DiscreteUniformVariable,
-    EpistemicVariable as DiscreteEpistemicVariable
-)
 from uqpce.pce.enums import UncertaintyType
+from uqpce.pce.variables.discrete import (
+    DiscreteVariable,
+    HypergeometricVariable,
+    NegativeBinomialVariable,
+    PoissonVariable,
+)
+from uqpce.pce.variables.discrete import EpistemicVariable as DiscreteEpistemicVariable
+from uqpce.pce.variables.discrete import UniformVariable as DiscreteUniformVariable
 
 
 class TestDiscreteVariable(unittest.TestCase):
@@ -1093,7 +1096,7 @@ class TestHypergeometricVariable(unittest.TestCase):
 
     def test_unstandardize_points(self):
         """
-        Testing the HypergeometricVariable unstandardize_points and ensuring 
+        Testing the HypergeometricVariable unstandardize_points and ensuring
         that the values follow an unstandardized distribution.
         """
         tol = 1e-15
@@ -1119,7 +1122,7 @@ class TestHypergeometricVariable(unittest.TestCase):
 
     def test_check_distribution(self):
         """
-        Testing the HypergeometricVariable check_distribution to ensure that 
+        Testing the HypergeometricVariable check_distribution to ensure that
         no warning is raised.
         """
         no_warn = None
@@ -1178,11 +1181,23 @@ class TestHypergeometricVariable(unittest.TestCase):
         Testing the HypergeometricVariable check_num_string to ensure that pi values
         are appropriately converted to floats.
         """
-        pass
+        self.hyp_geo_var.interval_low = '-pi'
+        self.hyp_geo_var.check_num_string()
+        self.assertEqual(
+            self.hyp_geo_var.interval_low, -np.pi,
+            msg='Discrete HypergeometricVariable check_num_string is not correct'
+        )
+
+        self.hyp_geo_var.interval_low = 'pi'
+        self.hyp_geo_var.check_num_string()
+        self.assertEqual(
+            self.hyp_geo_var.interval_low, np.pi,
+            msg='Discrete HypergeometricVariable check_num_string is not correct'
+        )
 
     def test_get_mean(self):
         """
-        Testing the HypergeometricVariable get_mean to ensure that the mean 
+        Testing the HypergeometricVariable get_mean to ensure that the mean
         value is correct.
         """
         act_mean = (self.N * self.n) / (self.M + self.n) + self.interval_low
